@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24121d">
+<title>The Jaanu Universe — A little world of us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24121d;--wine:#4c2036;--rose:#b87582;--blush:#ead1d0;--ivory:#fbf6ef;--gold:#c9a879;--muted:#816d70;--line:#e8d9d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--ivory);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:8;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.shell{width:min(1120px,90%);margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;color:#ead8d5}.logo{font:26px 'Italiana',serif;letter-spacing:.03em}.logo span{color:var(--gold)}.topnote{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#c7aeb4}
+.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;padding:90px 15px 110px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#71384e 0%,#3b1d2e 44%,#24121d 78%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #c9a87935;border-radius:50%;width:570px;height:570px;top:50%;left:50%;transform:translate(-50%,-50%)}.hero:after{width:720px;height:720px;border-color:#c9a87920}
+.hero-inner{position:relative;z-index:1;max-width:760px}.overline{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#e0bda8}.hero-heart{font-size:28px;color:#e4b9b8;margin:27px 0 12px;display:block;animation:pulse 2s infinite}@keyframes pulse{50%{transform:scale(1.16);opacity:.75}}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500}h1{font-size:clamp(68px,11vw,126px);line-height:.83;letter-spacing:-.045em;margin:0 0 28px}h1 em{font-weight:400;color:#e8c5b9}.hero-copy{max-width:550px;margin:auto;color:#e5d2d2;font:18px/1.8 'Cormorant Garamond',serif}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:35px}
+.btn{padding:14px 24px;border:1px solid var(--gold);background:var(--gold);color:#2c1722;border-radius:2px;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700;transition:.25s}.btn:hover{background:#e2c89e;transform:translateY(-3px)}.btn-outline{background:transparent;color:#f5e9df;border-color:#d6b78e}.btn-outline:hover{background:#ffffff12}
+.hero-caption{position:absolute;bottom:26px;left:0;right:0;color:#c7aeb4;font-size:9px;letter-spacing:.26em;text-transform:uppercase}
+.intro{padding:100px 0 75px;text-align:center}.section-kicker{font-size:10px;letter-spacing:.27em;text-transform:uppercase;color:var(--gold)}.intro h2{font-size:clamp(43px,6vw,66px);line-height:1.02;margin:18px auto 16px;max-width:720px}.intro p{max-width:650px;margin:auto;color:#cdb9bc;line-height:1.9;font-size:14px}
+.paper{background:var(--ivory);color:var(--ink);padding:76px 0}.paper section{scroll-margin-top:30px}.section-head{text-align:center;margin:0 auto 40px;max-width:700px}.section-head .section-kicker{color:#a77c65}.section-head h2{font-size:clamp(44px,6vw,68px);line-height:.98;margin:12px 0}.section-head p{font-size:13px;line-height:1.8;color:var(--muted);max-width:540px;margin:auto}
+.hug-card{max-width:790px;margin:auto;border:1px solid var(--line);padding:45px 25px;text-align:center;background:linear-gradient(135deg,#fffaf5,#f4e7e2)}.hug-symbol{font-size:52px}.hug-card .message{font:30px/1.35 'Cormorant Garamond',serif;color:var(--wine);max-width:600px;margin:15px auto 24px;min-height:75px}
+.light-btn{background:var(--wine);color:#fff8f2;border:1px solid var(--wine)}.light-btn:hover{background:#6c304b;color:white}
+.garden{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;max-width:900px;margin:auto}.garden-art{min-height:320px;background:linear-gradient(145deg,#ead1d0,#f5e7df);display:grid;place-items:center;position:relative;overflow:hidden}.garden-art:before,.garden-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #b8758255;border-radius:50%}.garden-art:after{width:185px;height:185px}.bouquet{font-size:80px;z-index:1;filter:drop-shadow(0 10px 10px #8e586633);transition:.4s}.garden-copy h3{font-size:42px;line-height:1;margin:0 0 15px;color:var(--wine)}.garden-copy p{color:var(--muted);font-size:13px;line-height:1.9}.garden-copy .flowerfield{font-size:23px;line-height:2.1;min-height:65px;margin:15px 0}
+.reasons-wrap{max-width:820px;margin:auto;text-align:center;padding:42px 24px;background:#f3e7e1;border:1px solid #e7d6cf}.reason-number{font-size:10px;letter-spacing:.2em;color:#a77c65;text-transform:uppercase}.reason-text{font:clamp(29px,4vw,42px)/1.25 'Cormorant Garamond',serif;color:var(--wine);min-height:110px;display:grid;place-items:center;max-width:700px;margin:15px auto 22px}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.menu-card{border:1px solid var(--line);padding:25px 17px;text-align:center;background:#fffaf6;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;transition:.25s}.menu-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px #49223912}.menu-icon{font-size:30px}.menu-card h3{font-size:25px;margin:0;color:var(--wine)}.menu-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 4px}.menu-card button{border:0;border-bottom:1px solid var(--gold);padding:6px 2px;background:none;color:#8b5b65;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.letter{max-width:760px;margin:24px auto 0;padding:32px 35px;background:#f4e8e0;border-left:2px solid var(--gold);color:#604052;font:19px/1.9 'Cormorant Garamond',serif;white-space:pre-line;display:none}
+.future{background:linear-gradient(135deg,#382033,#613149);color:var(--ivory);padding:80px 0}.future .section-head p{color:#d4bdc2}.future .section-head .section-kicker{color:#dfbd91}.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.future-card{border:1px solid #ffffff2c;padding:27px 18px;text-align:center;min-height:160px;background:#ffffff08}.future-card span{font-size:28px}.future-card h3{font-size:28px;margin:10px 0 4px}.future-card p{font-size:11px;color:#d8c4c9;line-height:1.7;margin:0}
+.final{padding:100px 15px;text-align:center;background:radial-gradient(ellipse at center,#744258,#24121d 70%)}.final h2{font-size:clamp(48px,8vw,86px);line-height:.95;margin:18px auto;max-width:780px}.final p{color:#dfcbd0;max-width:520px;margin:0 auto 28px;line-height:1.8;font-size:13px}.final .signature{font:italic 25px 'Cormorant Garamond',serif;color:#e4c6a5}
+footer{text-align:center;padding:25px;color:#bda7ae;font-size:9px;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid #ffffff18}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#fbf6ef;color:#4c2036;padding:14px 22px;z-index:10;transition:.3s;box-shadow:0 10px 35px #0004;font:18px 'Cormorant Garamond',serif;text-align:center;width:max-content;max-width:90%}#toast.show{opacity:1;transform:translate(-50%,0)}.spark{position:fixed;pointer-events:none;animation:floatUp 2.2s ease-out forwards;z-index:9}@keyframes floatUp{to{transform:translateY(-190px) rotate(30deg);opacity:0}}
+@media(max-width:760px){.menu-grid{grid-template-columns:repeat(2,1fr)}.garden{grid-template-columns:1fr;gap:24px}.garden-art{min-height:240px}.future-grid{grid-template-columns:1fr}.hero{min-height:620px}.intro{padding:70px 0 55px}.paper{padding:60px 0}.topnote{font-size:8px}}
+@media(max-width:430px){.menu-grid{grid-template-columns:1fr 1fr}.menu-card{padding:18px 10px;min-height:185px}.topbar{height:65px}.logo{font-size:22px}.hero-copy{font-size:16px}}
+
+/* Special effects: ambient stars, drifting petals, soft glow and reveal animations */
+#ambient{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.star-dot{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe8c7;box-shadow:0 0 9px 2px #f4d5b477;animation:twinkle var(--dur,3s) ease-in-out infinite alternate;opacity:0}
+@keyframes twinkle{0%{opacity:.08;transform:scale(.7)}100%{opacity:.8;transform:scale(1.7)}}
+.petal{position:fixed;top:-40px;z-index:6;pointer-events:none;opacity:.75;animation:petalFall var(--fall,12s) linear forwards}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.75}90%{opacity:.65}100%{transform:translate3d(var(--drift,80px),110vh,0) rotate(540deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.hero-inner{animation:heroArrive 1.35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroArrive{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hero:before{animation:orbit 34s linear infinite}.hero:after{animation:orbit 48s linear infinite reverse}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.btn,.menu-card button{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:-60% auto -60% -45%;width:28%;transform:rotate(22deg);background:#ffffff66;transition:left .65s ease}
+.btn:hover:after{left:130%}
+.hug-symbol{display:inline-block;animation:floatHeart 3.5s ease-in-out infinite}
+@keyframes floatHeart{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.garden-art{isolation:isolate}.garden-art:before{animation:softPulse 5s ease-in-out infinite}.garden-art:after{animation:softPulse 5s ease-in-out infinite reverse}
+@keyframes softPulse{50%{transform:scale(1.12);opacity:.5}}
+.bouquet{animation:floatHeart 4s ease-in-out infinite}
+.menu-card:hover .menu-icon{animation:iconPop .45s ease}
+@keyframes iconPop{50%{transform:scale(1.28) rotate(-8deg)}}
+#cursorGlow{position:fixed;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#e6b7bd14,transparent 68%);pointer-events:none;z-index:2;transform:translate(-50%,-50%);display:none}
+@media(pointer:fine){#cursorGlow{display:block}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Immersive hug and kiss moments */
+#loveOverlay{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 45%,#8e536b,#3b1b2e 58%,#1c1019);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transition:opacity .6s}
+#loveOverlay.active{display:flex;opacity:1}
+#loveOverlay .overlay-inner{max-width:650px;position:relative}
+#loveOverlay .close-love{position:absolute;top:22px;right:24px;z-index:2;border:1px solid #d8b98d;background:transparent;color:#fff2e8;padding:10px 15px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+#loveOverlay .overline{color:#e4c6a5}
+#loveOverlay h2{font:clamp(52px,10vw,92px)/.92 'Cormorant Garamond',serif;color:#fff4ec;margin:24px 0}
+#loveOverlay p{font:22px/1.6 'Cormorant Garamond',serif;color:#f1dce0}
+#loveOverlay .embrace-heart{font-size:76px;display:inline-block;filter:drop-shadow(0 0 24px #ffb7c8aa);animation:embraceBeat 1.15s infinite}
+@keyframes embraceBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+#loveOverlay .pulse-ring{position:absolute;left:50%;top:35%;width:170px;height:170px;border:1px solid #f4d4d277;border-radius:50%;transform:translate(-50%,-50%);animation:ringPulse 3s ease-out infinite;pointer-events:none}
+#loveOverlay .pulse-ring:nth-child(2){animation-delay:1s}.pulse-ring:nth-child(3){animation-delay:2s}
+@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(.65);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+#kissLayer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+.kiss-mark{position:absolute;font-size:clamp(38px,7vw,70px);animation:kissPop 1.8s cubic-bezier(.15,.8,.3,1) forwards;filter:drop-shadow(0 7px 12px #280b1d55)}
+@keyframes kissPop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0}18%{transform:translate(-50%,-50%) scale(1.2) rotate(8deg);opacity:1}35%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-75%) scale(.85);opacity:0}}
+.hug-control{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hug-control .btn{min-width:180px}
+#hugButton{touch-action:manipulation}
+#hugButton.holding{background:#e6b6bd;box-shadow:0 0 0 8px #e6b6bd22,0 0 45px #e6b6bd66;transform:scale(1.04)}
+.touch-note{font-size:10px!important;letter-spacing:.12em;text-transform:uppercase;color:#a77c65!important;margin-top:15px!important}
+.screen-warm{animation:screenWarm 1.4s ease}
+@keyframes screenWarm{0%,100%{filter:none}35%{filter:sepia(.16) saturate(1.12)}}
+
+/* Final surprise: interactive mystery keepsake */
+#surpriseRoom{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#765064 0%,#321b2c 58%,#170e16 100%);color:#fff7ef;opacity:0;transition:opacity .55s;overflow:auto}
+#surpriseRoom.open{display:flex;opacity:1}
+.surprise-inner{width:min(900px,100%);text-align:center;padding:55px 0 35px}
+.surprise-kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#e5c79e}
+.surprise-inner h2{font:clamp(48px,8vw,78px)/.95 'Cormorant Garamond',serif;margin:16px 0;color:#fff4e9}
+.surprise-lead{font:20px/1.6 'Cormorant Garamond',serif;color:#e9d4d7;max-width:570px;margin:0 auto 30px}
+.mystery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
+.mystery-card{min-height:205px;padding:24px 14px;border:1px solid #d5b58d88;background:linear-gradient(145deg,#ffffff13,#ffffff05);color:#fff4e9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.3s;box-shadow:none;border-radius:3px}
+.mystery-card:hover{transform:translateY(-7px);background:#ffffff18;box-shadow:0 15px 35px #10071055}
+.mystery-card .box-icon{font-size:43px;filter:drop-shadow(0 0 12px #f0d4b455)}
+.mystery-card strong{font:25px 'Cormorant Garamond',serif;font-weight:500}
+.mystery-card small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e4c7a7}
+#surpriseReveal{display:none;max-width:650px;margin:28px auto 0;padding:30px 28px;background:#fbf5ec;color:#4b2639;text-align:left;border:1px solid #d7b88f;box-shadow:0 20px 70px #10071066}
+#surpriseReveal.show{display:block;animation:revealKeepsake .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes revealKeepsake{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#surpriseReveal .reveal-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a77c65}
+#surpriseReveal h3{font:38px/1.05 'Cormorant Garamond',serif;margin:12px 0;color:#54213a}
+#surpriseReveal p{font:19px/1.7 'Cormorant Garamond',serif;white-space:pre-line}
+.surprise-close{margin-top:25px;border:1px solid #d6b78e;background:transparent;color:#fff0e6;padding:12px 20px;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.ticket-stamp{display:inline-block;border:1px dashed #b78b91;padding:8px 13px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a5366;margin-top:8px}
+@media(max-width:650px){.mystery-grid{grid-template-columns:1fr;max-width:380px;margin:22px auto}.mystery-card{min-height:135px;flex-direction:row;justify-content:flex-start;text-align:left;padding:20px 25px}.mystery-card .box-icon{width:60px}.mystery-card span:last-child{display:flex;flex-direction:column;gap:7px}}
+
+.hug-invitation{display:block;width:min(600px,100%);margin:15px auto 24px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--wine);font:30px/1.35 'Cormorant Garamond',serif;cursor:pointer}
+.hug-invitation span{display:block;margin-top:13px;font:10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a77c65}
+.hug-invitation:hover{background:transparent;color:#8a4965;transform:none}
+
+#loveOverlay{display:none!important;opacity:0;visibility:hidden;pointer-events:none}
+#loveOverlay.active{display:flex!important;opacity:1;visibility:visible;pointer-events:auto}
+#loveOverlay .close-love{z-index:5}
+#kissLayer{z-index:60}
+#loveOverlay{z-index:70}
+
+/* New chapter: open-when letters */
+.open-when{padding:82px 0;background:#f8eee8;color:var(--ink)}
+.open-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:auto}
+.open-card{border:1px solid #e5d2ca;background:#fffaf6;padding:26px 16px;min-height:190px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:.25s;cursor:pointer;color:var(--wine)}
+.open-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px #49223912}
+.open-card span{font-size:32px}.open-card strong{font:26px 'Cormorant Garamond',serif}.open-card small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a77c65}
+#letterModal{position:fixed;inset:0;z-index:30;background:#1b0d16eF;display:none;place-items:center;padding:20px}
+#letterModal.active{display:grid}
+.modal-paper{width:min(560px,100%);background:#fbf3ea;color:#563449;padding:38px 30px;text-align:center;border:1px solid #c9a879;box-shadow:0 25px 80px #0008;animation:paperIn .35s ease both}
+@keyframes paperIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-paper .modal-icon{font-size:34px}.modal-paper h3{font:38px 'Cormorant Garamond',serif;margin:10px 0;color:#4c2036}
+.modal-paper p{font:20px/1.7 'Cormorant Garamond',serif;white-space:pre-line;margin:0 0 22px}
+.modal-paper button{background:#4c2036;color:#fff8f2;border:0;padding:12px 20px;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+@media(max-width:760px){.open-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Jaanu's photo gallery */
+.her-gallery{padding:86px 0;background:#fffaf6;color:var(--ink)}
+.her-gallery .section-head p{max-width:520px;margin-inline:auto}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.photo-tile{position:relative;padding:0;border:0;background:#eadde0;overflow:hidden;cursor:pointer;aspect-ratio:3/4;border-radius:3px}
+.photo-tile:nth-child(3n){aspect-ratio:4/5}
+.photo-tile img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease,filter .4s ease}
+.photo-tile:hover img{transform:scale(1.055);filter:brightness(.88)}
+.photo-tile:after{content:'♡';position:absolute;inset:auto 12px 10px auto;color:white;font-size:25px;text-shadow:0 2px 8px #0008;opacity:0;transition:opacity .3s}
+.photo-tile:hover:after{opacity:1}
+#photoLightbox{position:fixed;inset:0;z-index:50;background:#160b13ed;display:none;place-items:center;padding:22px}
+#photoLightbox.active{display:grid}
+.photo-lightbox-inner{position:relative;max-width:min(88vw,620px);max-height:90vh;display:flex;align-items:center;justify-content:center}
+.photo-lightbox-inner img{display:block;max-width:100%;max-height:82vh;object-fit:contain;box-shadow:0 20px 80px #0008}
+.photo-close{position:absolute;right:-12px;top:-42px;background:transparent;border:1px solid #ffffff80;color:white;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(max-width:760px){.photo-grid{grid-template-columns:repeat(2,1fr);gap:9px}.her-gallery{padding:65px 0}}
+
+</style>
+</head>
+<body><div id="ambient" aria-hidden="true"></div><div id="cursorGlow"></div><div id="kissLayer"></div><div id="loveOverlay" role="dialog" aria-modal="true" aria-label="A virtual hug"><button class="close-love" onclick="closeEmbrace()">Close ✕</button><div class="overlay-inner"><div class="pulse-ring"></div><div class="pulse-ring"></div><div class="pulse-ring"></div><div class="overline">just you and me, for a moment</div><div class="embrace-heart">♡</div><h2>Come a little<br>closer, jaanu.</h2><p id="embraceWords">Imagine my arms wrapped around you. Your head resting close, my hand gently holding yours. Stay here as long as you need.</p><button class="btn" data-action="kisses">A thousand kisses ♡</button></div></div>
+<div id="surpriseRoom" role="dialog" aria-modal="true" aria-label="Your final surprise">
+ <div class="surprise-inner">
+  <div class="surprise-kicker">a little something I saved for you</div>
+  <h2>Your secret<br><em>surprise room.</em></h2>
+  <p class="surprise-lead">I couldn't end our little universe with just a heart. Pick one of these three sealed surprises. Each one has a tiny piece of my love inside.</p>
+  <div class="mystery-grid">
+   <button class="mystery-card" onclick="revealKeepsake(0)"><span class="box-icon">📜</span><span><strong>A note from tomorrow</strong><small>sealed letter · 01</small></span></button>
+   <button class="mystery-card" onclick="revealKeepsake(1)"><span class="box-icon">🎟️</span><span><strong>Our imaginary date</strong><small>admit two · 02</small></span></button>
+   <button class="mystery-card" onclick="revealKeepsake(2)"><span class="box-icon">🗝️</span><span><strong>A little promise</strong><small>kept close · 03</small></span></button>
+  </div>
+  <div id="surpriseReveal"><div class="reveal-label" id="revealLabel">a message for you</div><h3 id="revealTitle"></h3><p id="revealText"></p><div class="ticket-stamp" id="revealStamp"></div></div>
+  <button class="surprise-close" onclick="closeSurpriseRoom()">Keep this little moment ♡</button>
+ </div>
+</div>
+
+<div id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-paper"><div class="modal-icon" id="modalIcon">💌</div><h3 id="modalTitle">A little letter</h3><p id="modalMessage"></p><button type="button" data-close-letter>Close with love ♡</button></div>
+</div>
+<div class="grain"></div>
+<header class="shell topbar"><div class="logo">The Jaanu <span>Universe</span> ♡</div><div class="topnote">a world made for you</div></header>
+<section class="hero"><div class="hero-inner"><div class="overline">a little universe, just for you</div><span class="hero-heart">✧ ♡ ✧</span><h1>My whole world<br>is <em>you.</em></h1><p class="hero-copy">If I could gather every beautiful thing in the universe and give it a home, it would still feel incomplete without you in it.</p><div class="hero-actions"><button class="btn" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">Enter our little world</button><button class="btn btn-outline" data-action="kisses">A kiss for you 💋</button></div></div><div class="hero-caption">created with all my love · just for my jaanu</div></section>
+<main>
+<section class="intro shell" id="welcome"><div class="section-kicker">dear favourite person</div><h2>In a universe full of stars,<br>you are my favourite.</h2><p>This little corner of the internet is yours. Come here whenever you need a smile, a reminder, a flower, or just a moment to feel loved. No rush, no expectations. Just you, me, and a little bit of magic.</p></section>
+</main>
+<div class="paper">
+<main class="shell">
+<section id="hug"><div class="section-head"><div class="section-kicker">chapter one · a warm embrace</div><h2>Consider this<br>your hug.</h2><p>For the days that feel too long, the moments when words are hard, and every time you wish I were right beside you.</p></div><div class="hug-card"><div class="hug-symbol" id="hugEmoji">🫂</div><button class="hug-invitation" id="hugText" type="button" data-action="hug">Close your eyes for a second. Imagine my arms around you, holding you just a little tighter.<span>Tap here to feel a hug ♡</span></button><div class="hug-control"><button class="btn light-btn" id="hugButton" type="button" data-action="hug">Send me a hug ♡</button><button class="btn btn-outline" style="color:#6b304b;border-color:#b78b91" data-action="embrace">Feel me close ♡</button><button class="btn btn-outline" style="color:#6b304b;border-color:#b78b91" data-action="kisses">Send kisses 💋</button></div><p class="touch-note">tap the message or button to open your hug</p></div></section>
+<section style="padding-top:100px" id="garden"><div class="section-head"><div class="section-kicker">chapter two · flowers for you</div><h2>A garden that<br>never fades.</h2><p>Real flowers may wilt, but these little blooms will keep growing for you. One click at a time.</p></div><div class="garden"><div class="garden-art"><div class="bouquet" id="bouquet">💐</div></div><div class="garden-copy"><div class="section-kicker">picked just for you</div><h3>Every flower<br>is a little “I love you”.</h3><p>Because you deserve flowers on random Tuesdays, after difficult days, and for absolutely no reason at all.</p><div class="flowerfield" id="flowers">🌷　🌸　🌹</div><button class="btn light-btn" onclick="growFlowers()">Make them bloom</button></div></div></section>
+<section style="padding-top:100px" id="reasons"><div class="section-head"><div class="section-kicker">chapter three · endless reasons</div><h2>Little things I<br>adore about you.</h2><p>One reason could never be enough. So here's a little collection, with many more left unwritten.</p></div><div class="reasons-wrap"><div class="reason-number" id="reasonNumber">reason no. 01</div><div class="reason-text" id="reason">Your smile can make even my most ordinary day feel extraordinary.</div><button class="btn light-btn" onclick="newReason()">Tell me another</button></div></section>
+<section style="padding-top:100px" id="menu"><div class="section-head"><div class="section-kicker">chapter four · little comforts</div><h2>What does your<br>heart need today?</h2><p>Choose a little note. I hope one of them finds you at exactly the right moment.</p></div><div class="menu-grid">
+<div class="menu-card"><span class="menu-icon">☁️</span><h3>A soft reminder</h3><p>For when you need to hear it.</p><button onclick="showToast('You are loved, even on the days you do not feel your best. ♡')">Open note ↗</button></div>
+<div class="menu-card"><span class="menu-icon">🍓</span><h3>A compliment</h3><p>Because you deserve them.</p><button onclick="showToast('You are beautiful in ways that have nothing to do with looks. ♡')">Open note ↗</button></div>
+<div class="menu-card"><span class="menu-icon">🌙</span><h3>A peaceful thought</h3><p>For a quieter mind tonight.</p><button onclick="showToast('You do not need to figure everything out tonight. Rest, jaanu. ♡')">Open note ↗</button></div>
+<div class="menu-card"><span class="menu-icon">💌</span><h3>A secret letter</h3><p>A few words from my heart.</p><button onclick="toggleLetter()">Unseal letter ↗</button></div></div>
+<div class="letter" id="letter">My favourite person,
+
+I wish I could be beside you right now, hold your hand and make the world feel a little lighter. You never have to be happy every second for me to love you. You can have quiet days, messy days and days when you don't know what you're feeling.
+
+Please be gentle with yourself. I'm proud of you, I'm grateful for you, and I'm always cheering for you. You don't have to earn my love by being okay all the time.
+
+If today is difficult, let's take it one little moment at a time. You don't have to face it all at once.
+
+All my love,
+Your person ♡</div></section>
+<section class="open-when" id="openwhen"><div class="section-head"><div class="section-kicker">a little love, saved for later</div><h2>Open when you<br>need me.</h2><p>Four tiny letters for four different moments. Pick whichever feels like your heart needs today.</p></div>
+<div class="open-grid">
+<button class="open-card" data-letter="miss"><span>🥺</span><strong>When you miss me</strong><small>open letter · 01</small></button>
+<button class="open-card" data-letter="sad"><span>🌧️</span><strong>When you're sad</strong><small>open letter · 02</small></button>
+<button class="open-card" data-letter="sleep"><span>🌙</span><strong>When you can't sleep</strong><small>open letter · 03</small></button>
+<button class="open-card" data-letter="smile"><span>🌷</span><strong>When you need a smile</strong><small>open letter · 04</small></button>
+</div></section>
+</main></div>
+<section class="her-gallery" id="herphotos"><main class="shell"><div class="section-head"><div class="section-kicker">chapter six · my favourite view</div><h2>A little gallery<br>of my jaanu.</h2><p>Ten little moments, one very special girl. Every picture has a place in my heart. Tap any photo to see it closer. ♡</p></div><div class="photo-grid"><button class="photo-tile" type="button" data-photo="photos/jaanu-01.jpg" aria-label="Open photo 1"><img src="photos/jaanu-01.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-02.jpg" aria-label="Open photo 2"><img src="photos/jaanu-02.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-03.jpg" aria-label="Open photo 3"><img src="photos/jaanu-03.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-04.jpg" aria-label="Open photo 4"><img src="photos/jaanu-04.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-05.jpg" aria-label="Open photo 5"><img src="photos/jaanu-05.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-06.jpg" aria-label="Open photo 6"><img src="photos/jaanu-06.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-07.jpg" aria-label="Open photo 7"><img src="photos/jaanu-07.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-08.jpg" aria-label="Open photo 8"><img src="photos/jaanu-08.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-09.jpg" aria-label="Open photo 9"><img src="photos/jaanu-09.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button><button class="photo-tile" type="button" data-photo="photos/jaanu-10.jpg" aria-label="Open photo 10"><img src="photos/jaanu-10.jpg" alt="A favourite photo of my jaanu" loading="lazy"></button></div></main></section>
+<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="photo-lightbox-inner"><button class="photo-close" type="button" aria-label="Close photo">×</button><img id="lightboxImage" src="" alt="Selected photo of my jaanu"></div></div>
+<section class="future"><main class="shell"><div class="section-head"><div class="section-kicker">chapter five · someday, somewhere</div><h2>A few dreams<br>with your name on them.</h2><p>Not promises about perfect days. Just little hopes for all the ordinary, beautiful moments still waiting for us.</p></div><div class="future-grid">
+<div class="future-card"><span>🏡</span><h3>Our little home</h3><p>A place full of laughter, comfort, and your favourite things.</p></div><div class="future-card"><span>✈️</span><h3>Somewhere new</h3><p>Getting lost in a new city and making it our favourite memory.</p></div><div class="future-card"><span>☕</span><h3>Slow mornings</h3><p>Sleepy conversations, warm coffee, and nowhere else to be.</p></div></div></main></section>
+<section class="final"><div class="section-kicker">and finally, my jaanu</div><h2>In every universe,<br><em>I'd find you.</em></h2><p>Thank you for being you. I hope this little universe reminds you that you matter, that you are cherished, and that someone is always rooting for your happiness.</p><button class="btn" onclick="openSurpriseRoom()">One last little surprise</button><p class="signature">With all my love, always ♡</p></section>
+<footer>THE JAANU UNIVERSE · MADE WITH LOVE · JUST FOR YOU</footer><div id="toast"></div>
+<script>
+// Ambient stars and gentle falling petals. These are decorative and do not block interaction.
+(function(){
+  const layer=document.getElementById('ambient');
+  for(let i=0;i<65;i++){
+    const star=document.createElement('i');star.className='star-dot';
+    star.style.left=(Math.random()*100)+'%';star.style.top=(Math.random()*100)+'%';
+    star.style.setProperty('--dur',(2+Math.random()*4)+'s');
+    star.style.animationDelay=(-Math.random()*5)+'s';layer.appendChild(star);
+  }
+  const petals=['🌸','✿','♡','🌷'];
+  function petal(){
+    if(document.hidden)return;
+    const p=document.createElement('span');p.className='petal';
+    p.textContent=petals[Math.floor(Math.random()*petals.length)];
+    p.style.left=(Math.random()*100)+'vw';p.style.fontSize=(12+Math.random()*15)+'px';
+    p.style.setProperty('--fall',(9+Math.random()*8)+'s');
+    p.style.setProperty('--drift',(-100+Math.random()*200)+'px');
+    document.body.appendChild(p);setTimeout(()=>p.remove(),18000);
+  }
+  for(let i=0;i<7;i++)setTimeout(petal,i*850);
+  setInterval(petal,1900);
+  const glow=document.getElementById('cursorGlow');
+  window.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+  const targets=document.querySelectorAll('section,.hug-card,.garden,.reasons-wrap,.menu-card,.future-card');
+  targets.forEach(el=>el.classList.add('reveal'));
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+    }),{threshold:.12});
+    targets.forEach(el=>observer.observe(el));
+  }else{targets.forEach(el=>el.classList.add('visible'))}
+})();
+
+let hugTimer=null;
+
+function openEmbrace(){
+ const o=document.getElementById('loveOverlay');
+ if(!o)return;
+ o.classList.add('active');
+ document.body.style.overflow='hidden';
+}
+function closeEmbrace(){
+ const o=document.getElementById('loveOverlay');
+ if(!o)return;
+ o.classList.remove('active');
+ document.body.style.overflow='';
+}
+function startHug(){
+ const b=document.getElementById('hugButton');if(b)b.classList.add('holding');
+ const t=document.getElementById('hugText');
+ if(t){t.innerHTML='I am holding you close. No rushing. Just breathe, jaanu.<span>Tap again whenever you need another hug ♡</span>';}
+ const words=document.getElementById('embraceWords');
+ if(words)words.textContent='Stay right here. Imagine my arms around your shoulders, a gentle squeeze, and my cheek resting against yours. You are safe to take a breath.';
+ openEmbrace();
+}
+function endHug(){const b=document.getElementById('hugButton');if(b)b.classList.remove('holding')}
+function sendKisses(){
+ const layer=document.getElementById('kissLayer');
+ if(!layer)return;
+ const marks=['💋','😘','💕','💋','♡','😘'];
+ for(let i=0;i<16;i++){
+  const k=document.createElement('span');k.className='kiss-mark';k.textContent=marks[i%marks.length];
+  k.style.left=(7+Math.random()*86)+'vw';k.style.top=(15+Math.random()*72)+'vh';
+  k.style.animationDelay=(Math.random()*.35)+'s';layer.appendChild(k);
+  setTimeout(()=>k.remove(),2500);
+ }
+ showToast('Mwahhh! A whole shower of kisses, just for you. 💋');
+}
+window.openEmbrace=openEmbrace;
+window.closeEmbrace=closeEmbrace;
+window.startHug=startHug;
+window.endHug=endHug;
+window.sendKisses=sendKisses;
+document.addEventListener('click',function(ev){
+ const control=ev.target.closest('[data-action]');
+ if(!control)return;
+ const action=control.getAttribute('data-action');
+ if(action==='hug')startHug();
+ if(action==='embrace')openEmbrace();
+ if(action==='kisses')sendKisses();
+});
+
+const reasons=["Your smile can make even my most ordinary day feel extraordinary.","I love how you make little moments feel important.","Your laugh is one of my favourite sounds in the world.","You make my world feel warmer just by being in it.","I love the way you are unapologetically you.","Even doing nothing feels lovely when it's with you.","You deserve the same kindness you give everyone else.","I love all the little things that make you different.","You are precious to me on your best and worst days.","If I had to choose my favourite notification, it would be yours.","You make me look forward to tomorrow.","I hope you see yourself with even a little of the love I see you with.","You are not a burden. You are someone I feel lucky to love.","Your existence is already more than enough.","You make ordinary memories feel like keepsakes.","I love that there is nobody else quite like you.","You deserve a love that feels safe, gentle and steady.","You are my favourite plot twist."];
+let ri=0,fc=3;
+function newReason(){ri=(ri+1)%reasons.length;document.getElementById('reason').textContent=reasons[ri];document.getElementById('reasonNumber').textContent='reason no. '+String(ri+1).padStart(2,'0')}
+function showToast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3400)}
+function hugMe(){document.getElementById('hugEmoji').textContent='🤗';document.getElementById('hugText').textContent='Squeeze. Squeeze. Squeeze. Consider yourself hugged for as long as you need. I wish I could hold you close right now.';showToast('A warm, extra-long hug, delivered with love. ♡')}
+function growFlowers(){const f=['🌷','🌸','🌹','🌼','💐','🌺','🪻'];fc=Math.min(fc+3,21);document.getElementById('flowers').textContent=Array.from({length:fc},(_,i)=>f[i%f.length]).join('　');document.getElementById('bouquet').textContent=fc>12?'💐':fc>6?'🌺':'🌷';if(fc===21)showToast('A whole garden for my favourite girl. 🌷')}
+function toggleLetter(){const l=document.getElementById('letter');l.style.display=l.style.display==='block'?'none':'block';if(l.style.display==='block')l.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+const keepsakes=[
+ {label:'a note from tomorrow',title:'If I could meet you tomorrow...',text:'I would still choose the same little things. Your sleepy voice. Your random stories. The way you make me smile without even trying.\n\nAnd if tomorrow ever feels uncertain, I hope you remember this: I am not only happy to love you on the easy days. I want to be there for the ordinary ones too.',stamp:'POSTMARKED WITH LOVE · ALWAYS'},
+ {label:'admit two · no expiry',title:'You are invited on a date with me.',text:'Tonight’s imaginary plan:\n\nFirst, I pick you up and give you the longest hug. Then we go somewhere with pretty lights, order your favourite food, talk about absolutely everything, and forget to check the time.\n\nDress code: whatever makes you feel like yourself. The only rule: one extra kiss before we say goodnight.',stamp:'VALID FOREVER · PARTY OF TWO'},
+ {label:'a little promise',title:'A promise I want to keep.',text:'I cannot promise that every day will be perfect. But I can promise to keep learning you, listening to you, laughing with you, and making space for every version of you.\n\nYou do not have to hide your difficult days from me. You deserve patience, tenderness, and a love that feels like home.',stamp:'SIGNED WITH ALL MY HEART'}
+];
+function openSurpriseRoom(){
+ const room=document.getElementById('surpriseRoom');room.style.display='flex';
+ requestAnimationFrame(()=>room.classList.add('open'));
+ document.body.style.overflow='hidden';
+ document.getElementById('surpriseReveal').classList.remove('show');
+ document.getElementById('surpriseReveal').style.display='none';
+}
+function revealKeepsake(i){
+ const item=keepsakes[i],panel=document.getElementById('surpriseReveal');
+ document.getElementById('revealLabel').textContent=item.label;
+ document.getElementById('revealTitle').textContent=item.title;
+ document.getElementById('revealText').textContent=item.text;
+ document.getElementById('revealStamp').textContent=item.stamp;
+ panel.style.display='block';panel.classList.remove('show');void panel.offsetWidth;panel.classList.add('show');
+ panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeSurpriseRoom(){
+ const room=document.getElementById('surpriseRoom');room.classList.remove('open');
+ setTimeout(()=>{room.style.display='none';document.body.style.overflow=''},600);
+}
+
+function finalSurprise(){for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['♡','✧','🌸','💕','✨'][i%5];s.style.left=(5+Math.random()*90)+'vw';s.style.top=(40+Math.random()*50)+'vh';s.style.fontSize=(18+Math.random()*27)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}showToast('I choose you, in every universe. ♡')}
+
+const openWhenLetters={
+ miss:{icon:'💗',title:'When you miss me',message:'If I could, I would cross every mile between us just to hold your hand for a minute. Until then, close your eyes and imagine the safest hug. Distance can keep us apart for a little while, but it cannot make you any less loved. I am sending you the biggest hug, jaanu. ♡'},
+ sad:{icon:'🫂',title:"When you\'re sad",message:'You do not have to pretend to be okay with me. You can tell me everything, say nothing, or simply take your time. I may not have the perfect words, but I will always want to listen. Please be gentle with your heart. This moment will pass, and you do not have to face it alone. ♡'},
+ sleep:{icon:'🌙',title:"When you can\'t sleep",message:'Let your shoulders relax, take one slow breath, and let today be done. You have done enough for one day. I hope your dreams are soft, your mind is quiet, and tomorrow is kinder to you. Goodnight, my favourite person. ♡'},
+ smile:{icon:'🌷',title:'When you need a smile',message:'Tiny reminder: somewhere in this world, there is someone who smiles just thinking about you. Your laugh is one of my favourite sounds, your happiness matters to me, and you make ordinary days feel special. Now please give me one little smile. ♡'}
+};
+function showOpenWhen(key){
+ const item=openWhenLetters[key];if(!item)return;
+ document.getElementById('modalIcon').textContent=item.icon;
+ document.getElementById('modalTitle').textContent=item.title;
+ document.getElementById('modalMessage').textContent=item.message;
+ document.getElementById('letterModal').classList.add('active');
+ document.body.style.overflow='hidden';
+}
+function closeOpenWhen(){
+ document.getElementById('letterModal').classList.remove('active');
+ document.body.style.overflow='';
+}
+document.addEventListener('click',function(e){
+ const card=e.target.closest('[data-letter]');
+ if(card){showOpenWhen(card.dataset.letter);return;}
+ if(e.target.closest('[data-close-letter]')||e.target.id==='letterModal'){closeOpenWhen();}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOpenWhen();});
+
+
+(function(){
+ const viewer=document.getElementById('photoLightbox');
+ const viewerImage=document.getElementById('lightboxImage');
+ function closePhoto(){viewer.classList.remove('active');viewerImage.src='';document.body.style.overflow='';}
+ document.addEventListener('click',function(event){
+   const tile=event.target.closest('[data-photo]');
+   if(tile){viewerImage.src=tile.dataset.photo;viewer.classList.add('active');document.body.style.overflow='hidden';return;}
+   if(event.target.closest('.photo-close')||event.target===viewer){closePhoto();}
+ });
+ document.addEventListener('keydown',function(event){if(event.key==='Escape')closePhoto();});
+})();
+
+</script></body></html>
